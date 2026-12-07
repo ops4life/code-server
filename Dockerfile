@@ -41,6 +41,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name locale.alias -exec rm -rf {} +
 
 ENV PATH="/home/ubuntu/.local/bin:${PATH}"
-# Browser binaries come from the host (/opt/chromium, mounted via /opt:/opt, Playwright-managed by the
-# Ansible `chromium` tag); only the shared libraries from `playwright install-deps` are baked in.
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/chromium
