@@ -30,13 +30,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && ansible-galaxy collection install --no-cache -p /usr/share/ansible/collections \
     community.general community.docker ansible.posix \
   && PLAYWRIGHT_BROWSERS_PATH=/usr/local/share/playwright playwright install-deps chromium \
-  && PLAYWRIGHT_BROWSERS_PATH=/usr/local/share/playwright python3 -m playwright install --only-shell chromium \
   && printf "# docker shortcuts\nalias dc='docker compose'\nalias dcr='docker compose restart'\nalias dx='docker compose up -d --build'\n" > /etc/profile.d/docker_aliases.sh \
   && usermod -l ubuntu coder \
   && usermod -d /home/ubuntu -m ubuntu \
   && groupmod -n ubuntu coder \
   && printf "\n# docker shortcuts\nalias dc='docker compose'\nalias dcr='docker compose restart'\nalias dx='docker compose up -d --build'\n" >> /home/ubuntu/.bashrc \
-  && rm -rf /var/lib/apt/lists/* /tmp/*
+  && rm -rf /var/lib/apt/lists/* /tmp/* /usr/share/man/* \
+  && find /usr/share/doc -type f ! -name copyright -delete \
+  && find /usr/share/doc -type d -empty -delete \
+  && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' ! -name locale.alias -exec rm -rf {} +
 
 ENV PATH="/home/ubuntu/.local/bin:${PATH}"
-ENV PLAYWRIGHT_BROWSERS_PATH=/usr/local/share/playwright
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/chromium
